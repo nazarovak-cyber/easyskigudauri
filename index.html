@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#0A1017"/>
 <meta name="description" content="Уроки горных лыж и сноуборда в Гудаури. Научим кататься с нуля за 2 часа, дети от 3 лет, фото и видео в подарок. Ответим за 5 минут в WhatsApp и Telegram."/>
 <link rel="canonical" href="https://easyskigudauri.ge/"/>
+<link rel="alternate" hreflang="ru" href="https://easyskigudauri.ge/"/>
+<link rel="alternate" hreflang="en" href="https://easyskigudauri.ge/en/"/>
+<link rel="alternate" hreflang="ka" href="https://easyskigudauri.ge/ka/"/>
+<link rel="alternate" hreflang="x-default" href="https://easyskigudauri.ge/"/>
 <meta property="og:site_name" content="Easy Ski Gudauri"/>
 <meta property="og:locale" content="ru_RU"/>
 <meta property="og:type" content="website"/>
@@ -1722,7 +1726,7 @@ summary:active{opacity:.7}
 
   document.addEventListener('click', function(e){
     var lb = e.target.closest('.lang button');
-    if(lb){ setLang(lb.getAttribute('data-lang')); return; }
+    if(lb){ var c = lb.getAttribute('data-lang'); if(c !== 'ru'){ try{ localStorage.setItem(LKEY, c); }catch(e){} location.href = '/' + c + '/' + location.hash; return; } setLang(c); return; }
     var opener = e.target.closest('[data-doc]');
     if(opener){
       e.preventDefault();
@@ -1750,7 +1754,7 @@ summary:active{opacity:.7}
   try { saved = localStorage.getItem(LKEY); } catch(e){}
   var qlang = (location.search.match(/[?&]lang=(ru|en|ka)\b/) || [])[1];
   if(qlang){ saved = qlang; try { localStorage.setItem(LKEY, qlang); } catch(e){} }
-  if(saved && saved !== 'ru') setLang(saved);
+  if(saved === 'en' || saved === 'ka'){ location.replace('/' + saved + '/' + location.hash); return; }
 
   /* ---------- вертикальные ролики: запуск по клику ---------- */
   var cards = Array.prototype.slice.call(document.querySelectorAll('.short'));
